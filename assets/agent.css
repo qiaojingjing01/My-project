@@ -10,21 +10,37 @@
 }
 .ca-root *, .ca-root *::before, .ca-root *::after { box-sizing: border-box; }
 
-/* 悬浮按钮：桌面在右下角 */
+/* 悬浮玩偶 + 气泡：桌面在右下角 */
 .ca-fab {
-  position: fixed; right: 24px; bottom: calc(24px + env(safe-area-inset-bottom)); z-index: 8;
-  display: flex; align-items: center; gap: 7px;
-  padding: 8px 14px 8px 9px;
-  border: 0; border-radius: 999px; cursor: pointer;
-  background: var(--glass2, rgba(255,255,255,.9));
+  position: fixed; right: 18px; bottom: calc(14px + env(safe-area-inset-bottom)); z-index: 8;
+  display: flex; align-items: center; gap: 4px;
+  padding: 0; border: 0; background: none; cursor: pointer;
+  color: var(--ca-ink); font-family: inherit;
+  transition: opacity .3s;
+}
+.ca-doll { display: block; width: 84px; height: 84px; filter: drop-shadow(0 8px 12px rgba(20, 50, 40, .22)); animation: ca-float 3.2s ease-in-out infinite; }
+.ca-doll-svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.ca-fab:hover .ca-doll { animation: ca-hop .5s ease; }
+@keyframes ca-float { 50% { transform: translateY(-5px) rotate(-3deg); } }
+@keyframes ca-hop { 30% { transform: translateY(-10px) scale(1.05, .95); } 60% { transform: translateY(0) scale(.96, 1.04); } }
+
+.ca-eyes { transform-box: fill-box; transform-origin: center; animation: ca-blink 4.2s infinite; }
+@keyframes ca-blink { 0%, 92%, 100% { transform: scaleY(1); } 95% { transform: scaleY(.1); } }
+.ca-hand { transform-box: fill-box; transform-origin: 0% 100%; animation: ca-wave 2.4s ease-in-out infinite; }
+@keyframes ca-wave { 0%, 60%, 100% { transform: rotate(0); } 70% { transform: rotate(-22deg); } 80% { transform: rotate(8deg); } 90% { transform: rotate(-16deg); } }
+
+.ca-bubble {
+  position: relative; margin-bottom: 34px;
+  padding: 8px 13px; border-radius: 14px 14px 4px 14px;
+  background: var(--glass2, rgba(255,255,255,.92));
   backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
   box-shadow: 0 6px 18px rgba(20, 50, 40, .14);
-  color: var(--ca-ink); font-family: inherit; font-size: 13px; font-weight: 700;
-  transition: transform .2s, box-shadow .2s, opacity .3s;
+  font-size: 13px; font-weight: 700; white-space: nowrap; color: var(--ca-ink);
+  transition: opacity .4s, transform .4s;
+  animation: ca-bubble-in .5s .6s both cubic-bezier(.2, .8, .2, 1);
 }
-.ca-fab:hover { transform: translateY(-2px); box-shadow: 0 10px 24px rgba(20, 50, 40, .22); }
-.ca-fab-planet { font-size: 19px; display: inline-block; animation: ca-bob 5s ease-in-out infinite; }
-@keyframes ca-bob { 50% { transform: rotate(-14deg) translateY(-2px); } }
+@keyframes ca-bubble-in { from { opacity: 0; transform: translateX(8px) scale(.9); } }
+.ca-fab:hover .ca-bubble { color: #c86a30; }
 .ca-open .ca-fab, body.panel-open .ca-fab { opacity: 0; pointer-events: none; }
 
 /* 聊天面板：和作品详情面板同一套玻璃质感 */
@@ -43,7 +59,8 @@
 @keyframes ca-pop { from { opacity: 0; transform: translateY(16px); } }
 
 .ca-head { display: flex; align-items: center; gap: 10px; padding: 16px 14px 12px 18px; border-bottom: 1px solid var(--ca-line); }
-.ca-avatar { width: 38px; height: 38px; flex: none; border-radius: 50%; display: grid; place-items: center; font-size: 21px; background: #fff; box-shadow: 0 2px 8px rgba(20,50,40,.1); }
+.ca-avatar { width: 44px; height: 44px; flex: none; margin: -4px 0; }
+.ca-avatar .ca-hand { animation: none; }
 .ca-head-txt { flex: 1; display: flex; flex-direction: column; gap: 3px; }
 .ca-head-txt b { font-family: var(--serif, serif); font-weight: 900; font-size: 17px; }
 .ca-head-txt small { font-size: 11.5px; color: var(--ca-sub); }
@@ -76,9 +93,13 @@
 .ca-send:hover { transform: translateY(-1px); }
 
 /* 手机：按钮收成圆形靠右边中间（避开顶部介绍、底部导航和卡片条）；面板变成底部抽屉 */
+@media (prefers-reduced-motion: reduce) { .ca-doll, .ca-eyes, .ca-hand, .ca-bubble { animation: none; } }
+
 @media (max-width: 760px) {
-  .ca-fab { right: 12px; bottom: auto; top: 56%; padding: 9px; }
-  .ca-fab-text { display: none; }
+  .ca-fab { right: 8px; bottom: auto; top: 54%; }
+  .ca-doll { width: 64px; height: 64px; }
+  .ca-bubble { margin-bottom: 20px; padding: 6px 10px; font-size: 12px; }
+  .ca-quiet .ca-bubble { opacity: 0; transform: translateX(8px) scale(.9); }
   .ca-panel { left: 0; right: 0; bottom: 0; width: auto; height: 72vh; border-radius: 22px 22px 0 0; }
   .ca-form { padding-bottom: calc(12px + env(safe-area-inset-bottom)); }
 }

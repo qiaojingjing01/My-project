@@ -6,6 +6,7 @@
 
 import { CAMPS, CONTACT } from './content.js';
 import { buildKB, answerLocal, pickSuggestions } from './agent-core.js';
+import { dollSVG } from './agent-doll.js';
 
 const CFG = Object.assign({ endpoint: '', title: '小星球向导', timeout: 15000 }, window.CLAIRE_AGENT || {});
 const kb = buildKB(CAMPS, CONTACT);
@@ -21,12 +22,13 @@ document.head.appendChild(css);
 const root = document.createElement('div');
 root.className = 'ca-root';
 root.innerHTML = `
-  <button class="ca-fab" type="button" aria-label="打开小星球向导">
-    <span class="ca-fab-planet">🪐</span><span class="ca-fab-text">问问向导</span>
+  <button class="ca-fab" type="button" aria-label="打开小星球向导：不懂的可以问问我">
+    <span class="ca-bubble">不懂的可以问问我</span>
+    <span class="ca-doll">${dollSVG('fab')}</span>
   </button>
   <section class="ca-panel" role="dialog" aria-label="${CFG.title}" hidden>
     <header class="ca-head">
-      <div class="ca-avatar">🪐</div>
+      <div class="ca-avatar">${dollSVG('av')}</div>
       <div class="ca-head-txt"><b>${CFG.title}</b><small>玩法、雯菁的经历都可以问我</small></div>
       <button class="ca-close" type="button" aria-label="关闭">×</button>
     </header>
@@ -38,6 +40,7 @@ root.innerHTML = `
     </form>
   </section>`;
 document.body.appendChild(root);
+setTimeout(() => root.classList.add('ca-quiet'), 6000);
 
 const $ = (s) => root.querySelector(s);
 const fab = $('.ca-fab'), panel = $('.ca-panel'), log = $('.ca-log');
@@ -149,7 +152,7 @@ function open() {
   root.classList.add('ca-open');
   if (!greeted) {
     greeted = true;
-    bubble('bot', '你好呀，欢迎登陆小星球 🪐\n我是这里的向导，可以问我**星球怎么玩**，也可以问**关于雯菁的事**：学校、专业、实习、作品……');
+    bubble('bot', '你好呀，欢迎登陆小星球 🌱\n我是这里的向导，可以问我**星球怎么玩**，也可以问**关于雯菁的事**：学校、专业、实习、作品……');
     setChips(pickSuggestions());
   }
   setTimeout(() => input.focus(), 50);
