@@ -30,12 +30,7 @@ body.narrow .gcard{position:relative;transform:none!important;flex:none;width:76
 body.narrow .gcard.show{display:block}
 body.narrow .deck-head{display:none}
 body.narrow #glines path{display:none}
-/* 开车提示 */
-.drivehint{position:fixed;right:24px;bottom:calc(24px + env(safe-area-inset-bottom));z-index:4;display:flex;align-items:center;gap:5px;padding:7px 12px 7px 8px;border-radius:999px;background:var(--glass);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 4px 14px rgba(20,50,40,.1);font-size:12px;color:var(--ink2);transition:opacity .4s}
-.drivehint kbd{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:5px;background:#fff;box-shadow:0 1px 0 rgba(0,0,0,.15);font:700 11px var(--mono);color:var(--ink)}
-.drivehint span{margin-left:4px}
-body.driving .drivehint{opacity:0;pointer-events:none}
-body.narrow .drivehint,body.narrow .how .kb{display:none}
+body.narrow .how .kb{display:none}
 /* 背景音乐开关：只有三根音浪，关着时画一条斜线 */
 .tools{flex-wrap:nowrap}
 .music{position:relative;display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;padding:0;border:0;border-radius:999px;background:var(--glass);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 4px 14px rgba(20,50,40,.08);color:var(--ink);cursor:pointer}

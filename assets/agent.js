@@ -14,7 +14,7 @@ const history = []; // 发给大模型的多轮上下文
 /* ---------- 样式 ---------- */
 const css = document.createElement('link');
 css.rel = 'stylesheet';
-css.href = new URL('./agent.css', import.meta.url).href;
+css.href = new URL('./agent.css' + new URL(import.meta.url).search, import.meta.url).href;
 document.head.appendChild(css);
 
 /* ---------- DOM ---------- */
