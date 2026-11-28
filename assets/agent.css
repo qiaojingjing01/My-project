@@ -18,7 +18,7 @@
   color: var(--ca-ink); font-family: inherit;
   transition: opacity .3s;
 }
-.ca-doll { display: block; height: 150px; transform-origin: 50% 100%; filter: drop-shadow(0 8px 10px rgba(20, 50, 40, .25)); animation: ca-float 3.2s ease-in-out infinite; }
+.ca-doll { display: block; height: 196px; transform-origin: 50% 100%; filter: drop-shadow(0 8px 10px rgba(20, 50, 40, .25)); animation: ca-float 3.2s ease-in-out infinite; }
 .ca-doll { position: relative; }
 .ca-doll img { display: block; height: 100%; width: auto; user-select: none; -webkit-user-drag: none; }
 /* 手 + 包：以手腕为支点前后摆 */
@@ -30,7 +30,7 @@
 @keyframes ca-hop { 30% { transform: translateY(-10px) scale(1.03, .97); } 60% { transform: translateY(0) scale(.98, 1.02); } }
 
 .ca-bubble {
-  position: relative; margin-top: 14px;
+  position: relative; margin-top: 22px;
   padding: 8px 13px; border-radius: 14px 4px 14px 14px;
   background: var(--glass2, rgba(255,255,255,.92));
   backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
@@ -97,7 +97,7 @@
 
 @media (max-width: 760px) {
   .ca-fab { right: 8px; bottom: auto; top: 50%; }
-  .ca-doll { height: 112px; }
+  .ca-doll { height: 140px; }
   .ca-bubble { margin-top: 8px; padding: 6px 10px; font-size: 12px; }
   .ca-quiet .ca-bubble { opacity: 0; transform: translateX(8px) scale(.9); }
   .ca-panel { left: 0; right: 0; bottom: 0; width: auto; height: 72vh; border-radius: 22px 22px 0 0; }

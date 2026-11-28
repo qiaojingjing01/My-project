@@ -41,7 +41,7 @@ controls.maxPolarAngle = Math.PI - 0.25;
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 controls.autoRotate = !reduce;
 controls.autoRotateSpeed = 0.5;
-controls.addEventListener('start', () => { controls.autoRotate = false; flyTo = null; canvas.classList.add('dragging'); explore(); });
+controls.addEventListener('start', () => { controls.autoRotate = false; flyTo = null; homeFly = false; canvas.classList.add('dragging'); explore(); });
 controls.addEventListener('end', () => canvas.classList.remove('dragging'));
 
 const hemi = new THREE.HemisphereLight(0xf2fbff, 0x5d7f6a, 1.15);
@@ -718,6 +718,19 @@ const step = d => { const n = REGIONS.length; const ri = ((current ?? 0) + d + n
 document.getElementById('nextCamp').addEventListener('click', () => step(1));
 document.getElementById('prevCamp').addEventListener('click', () => step(-1));
 document.getElementById('goBtn').addEventListener('click', () => goRegion(0));
+// 回到首页：收起详情、星球转回初始角度、重新显示左侧介绍并恢复自转
+let homeFly = false;
+function goHome() {
+  if (camMode === 'drive') leaveDrive();
+  closePanel(); helpBox.hidden = true;
+  exploring = false;
+  hero.classList.remove('away');
+  document.body.classList.remove('exploring');
+  syncNav(-1);
+  startFly(dirOf([18, -20]), DIST, 1.1);
+  homeFly = true;
+}
+document.getElementById('homeBtn').addEventListener('click', goHome);
 const helpBtn = document.getElementById('helpBtn'), helpBox = document.getElementById('helpBox');
 helpBtn.addEventListener('click', () => { helpBox.hidden = !helpBox.hidden; helpBtn.setAttribute('aria-expanded', String(!helpBox.hidden)); });
 addEventListener('keydown', e => {
@@ -730,6 +743,7 @@ addEventListener('keydown', e => {
 /* ================= 转到某一面 ================= */
 let flyTo = null;
 function goRegion(ri) {
+  homeFly = false;
   controls.autoRotate = false;
   helpBox.hidden = true;
   explore();
@@ -926,7 +940,7 @@ function tick() {
     const e = 1 - Math.pow(1 - flyTo.t, 3);
     camera.quaternion.slerpQuaternions(flyTo.q0, flyTo.q1, e);
     camera.position.set(0, 0, flyTo.d0 + (flyTo.d1 - flyTo.d0) * e).applyQuaternion(camera.quaternion);
-    if (flyTo.t >= 1) { flyTo = null; camera.up.set(0, 1, 0); camMode = 'orbit'; controls.enabled = true; controls.update(); }
+    if (flyTo.t >= 1) { flyTo = null; camera.up.set(0, 1, 0); camMode = 'orbit'; controls.enabled = true; if (homeFly) { homeFly = false; controls.autoRotate = !reduce; } controls.update(); }
   } else {
     controls.update();
   }
