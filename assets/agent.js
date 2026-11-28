@@ -28,7 +28,7 @@ root.innerHTML = `
   </button>
   <section class="ca-panel" role="dialog" aria-label="${CFG.title}" hidden>
     <header class="ca-head">
-      <div class="ca-avatar">${dollSVG('av')}</div>
+      <div class="ca-avatar">${dollSVG('av', { head: true })}</div>
       <div class="ca-head-txt"><b>${CFG.title}</b><small>玩法、雯菁的经历都可以问我</small></div>
       <button class="ca-close" type="button" aria-label="关闭">×</button>
     </header>
