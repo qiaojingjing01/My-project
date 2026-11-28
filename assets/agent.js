@@ -24,7 +24,7 @@ root.className = 'ca-root';
 root.innerHTML = `
   <button class="ca-fab" type="button" aria-label="打开小星球向导：不懂的可以问问我">
     <span class="ca-bubble">不懂的可以问问我</span>
-    <span class="ca-doll"><img src="${IMG('agent-me.webp')}" alt="" width="87" height="320" draggable="false"></span>
+    <span class="ca-doll"><img src="${IMG('agent-me.webp')}" alt="" width="123" height="450" draggable="false"><img class="ca-swing" src="${IMG('agent-me-bag.webp')}" alt="" width="123" height="450" draggable="false"></span>
   </button>
   <section class="ca-panel" role="dialog" aria-label="${CFG.title}" hidden>
     <header class="ca-head">

@@ -19,9 +19,14 @@
   transition: opacity .3s;
 }
 .ca-doll { display: block; height: 150px; transform-origin: 50% 100%; filter: drop-shadow(0 8px 10px rgba(20, 50, 40, .25)); animation: ca-float 3.2s ease-in-out infinite; }
+.ca-doll { position: relative; }
 .ca-doll img { display: block; height: 100%; width: auto; user-select: none; -webkit-user-drag: none; }
+/* 手 + 包：以手腕为支点前后摆 */
+.ca-doll .ca-swing { position: absolute; left: 0; top: 0; transform-origin: 53% 47.3%; animation: ca-swing 2.2s ease-in-out infinite; }
+@keyframes ca-swing { 0%, 100% { transform: rotate(3.5deg); } 50% { transform: rotate(-3.5deg); } }
+.ca-fab:hover .ca-swing { animation-duration: .9s; }
 .ca-fab:hover .ca-doll { animation: ca-hop .5s ease; }
-@keyframes ca-float { 50% { transform: translateY(-4px) rotate(-1.5deg); } }
+@keyframes ca-float { 50% { transform: translateY(-3px) rotate(-1deg); } }
 @keyframes ca-hop { 30% { transform: translateY(-10px) scale(1.03, .97); } 60% { transform: translateY(0) scale(.98, 1.02); } }
 
 .ca-bubble {
@@ -88,7 +93,7 @@
 .ca-send:hover { transform: translateY(-1px); }
 
 /* 手机：按钮收成圆形靠右边中间（避开顶部介绍、底部导航和卡片条）；面板变成底部抽屉 */
-@media (prefers-reduced-motion: reduce) { .ca-doll, .ca-bubble { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .ca-doll, .ca-swing, .ca-bubble { animation: none; } }
 
 @media (max-width: 760px) {
   .ca-fab { right: 8px; bottom: auto; top: 50%; }
