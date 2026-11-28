@@ -6,7 +6,7 @@
 
 import { CAMPS, CONTACT } from './content.js';
 import { buildKB, answerLocal, pickSuggestions } from './agent-core.js';
-import { dollSVG } from './agent-doll.js';
+const IMG = (f) => new URL('./' + f, import.meta.url).href;
 
 const CFG = Object.assign({ endpoint: '', title: '小星球向导', timeout: 15000 }, window.CLAIRE_AGENT || {});
 const kb = buildKB(CAMPS, CONTACT);
@@ -24,11 +24,11 @@ root.className = 'ca-root';
 root.innerHTML = `
   <button class="ca-fab" type="button" aria-label="打开小星球向导：不懂的可以问问我">
     <span class="ca-bubble">不懂的可以问问我</span>
-    <span class="ca-doll">${dollSVG('fab')}</span>
+    <span class="ca-doll"><img src="${IMG('agent-me.webp')}" alt="" width="87" height="320" draggable="false"></span>
   </button>
   <section class="ca-panel" role="dialog" aria-label="${CFG.title}" hidden>
     <header class="ca-head">
-      <div class="ca-avatar">${dollSVG('av', { head: true })}</div>
+      <div class="ca-avatar"><img src="${IMG('agent-me-head.webp')}" alt=""></div>
       <div class="ca-head-txt"><b>${CFG.title}</b><small>玩法、雯菁的经历都可以问我</small></div>
       <button class="ca-close" type="button" aria-label="关闭">×</button>
     </header>
