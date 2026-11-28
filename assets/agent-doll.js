@@ -1,5 +1,5 @@
 // agent-doll.js —— 小星球向导的玩偶形象：Q 版雯菁小人（纯 SVG）
-// 黑色短发、毛领黑羽绒服、灰裙子、卡其靴，双手拎米白托特包（挂粉色小挂件）
+// 黑色齐刘海短发、毛领黑羽绒服、灰裙子、卡其靴，双手拎米白托特包（挂粉色小挂件）
 // uid：区分同页多个玩偶的 id；head：只画上半身（用作聊天窗口头像）
 export function dollSVG(uid = 'd', { head = false } = {}) {
   const box = head ? '14 9 52 52' : '4 8 72 90';
@@ -70,12 +70,11 @@ export function dollSVG(uid = 'd', { head = false } = {}) {
   <ellipse cx="49" cy="37.5" rx="2.6" ry="1.5" fill="#f2a3a8" opacity=".6"/>
   <path d="M38 38.6 q2 1.8 4 0" fill="none" stroke="#b5605a" stroke-width="1" stroke-linecap="round"/>
 
-  <!-- 前面的头发：中分 + 两侧盖住耳朵的短发 -->
+  <!-- 前面的头发：齐刘海 + 两侧盖住耳朵的短发 -->
   <path d="M40 13 C 33 13, 27 17, 26 26 C 25.5 32, 25 38, 23.5 42.5 C 22 40, 21.5 34, 22 28 C 23 17, 31 12, 40 12 Z" fill="#2b201b"/>
   <path d="M40 13 C 47 13, 53 17, 54 26 C 54.5 32, 55 38, 56.5 42.5 C 58 40, 58.5 34, 58 28 C 57 17, 49 12, 40 12 Z" fill="#2b201b"/>
-  <path d="M40 13.5 C 36 15, 30 19, 28.5 27 C 33 23, 37 19, 40 14.5 Z" fill="#2b201b"/>
-  <path d="M40 13.5 C 44 15, 50 19, 51.5 27 C 47 23, 43 19, 40 14.5 Z" fill="#2b201b"/>
-  <path d="M33 15.5 q-3 3 -4.5 8" fill="none" stroke="#5a443a" stroke-width=".8" stroke-linecap="round" opacity=".7"/>
+  <path d="M26.2 25 C 26.2 16.5, 32.5 12.4, 40 12.4 C 47.5 12.4, 53.8 16.5, 53.8 25 L 53.8 28.2 q-1.25 .55 -2.51 0 q-1.25 .55 -2.51 0 q-1.25 .55 -2.51 0 q-1.25 .55 -2.51 0 q-1.25 .55 -2.51 0 q-1.25 .55 -2.51 0 q-1.25 .55 -2.51 0 q-1.25 .55 -2.51 0 q-1.25 .55 -2.51 0 q-1.25 .55 -2.51 0 q-1.25 .55 -2.51 0 Z" fill="#2b201b"/>
+  <path d="M31 16.5 q4.5 -2.6 9 -2.8 M44 14.2 q3.2 .6 5.6 2.4" fill="none" stroke="#5a443a" stroke-width=".8" stroke-linecap="round" opacity=".7"/>
   <path d="M24.5 41 q1.5 2 3.5 2.2 M55.5 41 q-1.5 2 -3.5 2.2" fill="none" stroke="#2b201b" stroke-width="2" stroke-linecap="round"/>
 </svg>`;
 }
