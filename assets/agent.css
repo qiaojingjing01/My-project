@@ -13,7 +13,7 @@
 /* 悬浮小人 + 气泡：桌面在右下角 */
 .ca-fab {
   position: fixed; right: 20px; bottom: calc(12px + env(safe-area-inset-bottom)); z-index: 8;
-  display: flex; align-items: flex-start; gap: 2px;
+  display: flex; align-items: flex-start; gap: 14px;
   padding: 0; border: 0; background: none; cursor: pointer;
   color: var(--ca-ink); font-family: inherit;
   transition: opacity .3s;
@@ -98,7 +98,7 @@
 @media (max-width: 760px) {
   .ca-fab { right: 8px; bottom: auto; top: 50%; }
   .ca-doll { height: 140px; }
-  .ca-bubble { margin-top: 8px; padding: 6px 10px; font-size: 12px; }
+  .ca-bubble { margin-top: 8px; margin-right: -4px; padding: 6px 10px; font-size: 12px; }
   .ca-quiet .ca-bubble { opacity: 0; transform: translateX(8px) scale(.9); }
   .ca-panel { left: 0; right: 0; bottom: 0; width: auto; height: 72vh; border-radius: 22px 22px 0 0; }
   .ca-form { padding-bottom: calc(12px + env(safe-area-inset-bottom)); }
